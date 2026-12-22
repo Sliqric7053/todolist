@@ -1,28 +1,25 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en" data-app="todo">
 <head>
-	<title>Todo List App</title>
-	
-	<link rel="stylesheet" type="text/css" href="assets/css/todos.css">
-	<link href='https://fonts.googleapis.com/css?family=Roboto:400,500,700' rel='stylesheet' type='text/css'>
-	<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ToDo List</title>
+  <meta name="description" content="A calm workspace for everything you need to do.">
+  <link rel="stylesheet" href="suite.css">
+  <link rel="stylesheet" href="app.css">
 </head>
-<body>
-
-<div id="container">
-	<h1>TO-DO LIST<i id="plus" class="fa fa-plus" aria-hidden="true"></i></h1>
-	<input type="text" placeholder="Add New Todo">
-	<ul id="toDo">
-		<li><span><i class="fa fa-trash-o" aria-hidden="true"></i></span> Buy Robes</li>
-		<li><span><i class="fa fa-trash-o" aria-hidden="true"></i></span> Fight Malfoy</li>
-		<li><span><i class="fa fa-trash-o" aria-hidden="true"></i></span> Buy New Wand</li>
-		<li><span><i class="fa fa-trash-o" aria-hidden="true"></i></span> Feed Hedwig</li>
-		<li><span><i class="fa fa-trash-o" aria-hidden="true"></i></span> Sned Owl to Sirius</li>
-		<li><span><i class="fa fa-trash-o" aria-hidden="true"></i></span> Do Dishes</li>
-		<li><span><i class="fa fa-trash-o" aria-hidden="true"></i></span> Wash Robes</li>
-		<li><span><i class="fa fa-trash-o" aria-hidden="true"></i></span> Buy Hagrid's Birthday Gift</li>
-	</ul>
-</div>
-<script type="text/javascript" src="assets/js/todos.js"></script>
+<body class="suite">
+  <main class="suite-shell app-shell">
+    <header class="app-top"><a class="wordmark" href="./"><span class="mark" aria-hidden="true">◈</span>ToDo List</a><span class="edition">SMALL TOOLS / 02</span></header>
+    <section class="app-hero"><span class="kicker">02 / THE DAY PLAN</span><h1>Make room<br><em>for focus.</em></h1><p>Capture what matters, then take it one step at a time.</p><div class="orb" aria-hidden="true"><i></i><i></i><i></i><b>✦</b></div></section>
+    <div class="app-grid"><section class="suite-panel app-card app-work"><div class="section-top"><div><span class="kicker">YOUR WORKSPACE</span><h2>Task queue</h2></div><span id="task-count" class="counter" aria-live="polite"></span></div>
+<form id="task-form" class="app-form"><label class="sr-only" for="task-input">New task</label><input id="task-input" type="text" placeholder="What needs doing?" maxlength="240" required><button class="btn primary" type="submit">Add task</button></form>
+<div class="task-meta"><p id="storage-status" class="muted small" role="status">Changes stay in this browser.</p><a class="ai-jump" href="#local-ai-panel">AI task steps ↓</a></div><ul id="toDo" class="task-list"></ul></section><aside id="local-ai-panel" class="suite-panel app-card app-side" tabindex="-1"><span class="kicker"><span aria-hidden="true">✦</span> OPTIONAL · ON-DEVICE</span><h2>Break it down</h2><p>Type a bigger task above. See smaller steps first, then decide which ones to add.</p><p id="ai-status" class="suite-status ai-status" role="status">Local AI is optional.</p><button class="btn secondary" id="ai-run" type="button" disabled>Suggest steps</button><button class="btn secondary" id="ai-cancel" type="button" hidden>Cancel</button><button class="btn secondary" id="ai-retry" type="button" hidden>Check local AI</button><div id="ai-results" class="ai-results"></div></aside></div>
+    <footer class="app-footer"><span>ToDo List</span><span>Manual tools always work without AI.</span></footer>
+  </main>
+  <script defer src="assets/js/todos.js"></script>
+  <script defer src="local-ai.js"></script>
+  <script defer src="app-ai.js"></script>
 </body>
 </html>
