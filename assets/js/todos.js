@@ -1,39 +1,51 @@
-// Check off specific Todos by clicking
-	$("ul").on("click", "li", function() { //events only work to existing elem when page load i.e. set listener to ul and specify to only listen to "li" in this case
-	$(this).toggleClass("completed"); //same as classList in vanilla js
+const list = document.getElementById('toDo');
+const input = document.querySelector('input[type="text"]');
+const plus = document.getElementById('plus');
+const storageKey = 'todolist.tasks.v1';
+
+function appendTask(text, completed = false) {
+  const item = document.createElement('li');
+  item.classList.toggle('completed', completed);
+  const remove = document.createElement('span');
+  const icon = document.createElement('i');
+  icon.className = 'fa fa-trash-o';
+  icon.setAttribute('aria-hidden', 'true');
+  remove.append(icon);
+  item.append(remove, document.createTextNode(' ' + text));
+  list.append(item);
+}
+
+function saveTasks() {
+  const tasks = [...list.children].map(item => ({
+    text: item.textContent.trim(),
+    completed: item.classList.contains('completed')
+  }));
+  try { localStorage.setItem(storageKey, JSON.stringify(tasks)); } catch {}
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(saved) && saved.every(task => task && typeof task.text === 'string' && typeof task.completed === 'boolean')) {
+    list.replaceChildren();
+    for (const task of saved) appendTask(task.text, task.completed);
+  }
+} catch {}
+
+list.addEventListener('click', event => {
+  const item = event.target.closest('li');
+  if (!item || item.parentNode !== list) return;
+  if (event.target.closest('span')) item.remove();
+  else item.classList.toggle('completed');
+  saveTasks();
 });
-
-// Add Todo delete event
-$("ul").on("click", "span", function(event) { //events only work to existing elem when page load i.e. set listener to ul and specify to only listen to "span" in this case
-	$(this).parent().fadeOut(1000, function() {
-		$(this).remove(); //this method removes whatever is selected
-	});
-	event.stopPropagation(); //stops the inner elem trigger to bubble up (and auto trigger) all events on the html page  
+input.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing) return;
+  const text = input.value.trim();
+  if (!text) return;
+  appendTask(text);
+  input.value = '';
+  saveTasks();
 });
-
-// Add Todo by pressing Enter on keyboard
-$("input[type='text'").on("keypress", function(event) {
-	if (event.which === 13) { //the Enter key has a code = 13 read: http://www.cambiaresearch.com/
-		//Grab new toDo taxt from input
-		newTodo = $(this).val();
-		$(this).val(""); ///grabs value of the selected item
-		$("ul").append("<li><span><i class='fa fa-trash-o' aria-hidden='true'></i></span> " + newTodo + "</li>"); //attaches a string to the selected elem
-	};
-})
-
-// Add listener for + icon
-$(".fa-plus").on("click", function() {
-	// Toggle fadeIn and fadeOut for input when + icon is clicked
-	$("input").fadeToggle("fast", "linear");
+plus.addEventListener('click', () => {
+  input.hidden = !input.hidden;
+  if (!input.hidden) input.focus();
 });
-
-
-
-
-
-
-
-
-
-
-
